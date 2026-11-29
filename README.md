@@ -8,6 +8,12 @@ Road Guard 是道路预警项目的视觉原型。它用 YOLO 检测视频或图
 
 ### Windows 快速开始
 
+在 64 位 Windows 上解压整个 ZIP，双击 `start-roadguard.cmd`。首次联网运行会在项目目录安装 Python 和 CPU 依赖，再打开公交车识别示例。将自己的图片或视频拖到 `start-roadguard.cmd` 上，可识别该文件。结果保存在 `runs/predict/`。
+
+想在命令行运行黑白相机实验模型时，使用 `./start-roadguard.cmd -Gray`。
+
+### 手动安装或启用 NVIDIA GPU
+
 安装 64 位 Python 3.12，在仓库目录打开 PowerShell。有支持 CUDA 12.8 的 NVIDIA 驱动时运行 `powershell -ExecutionPolicy Bypass -File .\setup.ps1`。使用 CPU 时运行：
 
 ```powershell
@@ -18,7 +24,7 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1 -CpuOnly
 
 ```powershell
 New-Item -ItemType Directory -Force datasets | Out-Null
-Invoke-WebRequest 'https://raw.githubusercontent.com/ultralytics/assets/main/im/bus.jpg' -OutFile datasets/bus.jpg
+Invoke-WebRequest 'https://raw.githubusercontent.com/ultralytics/assets/b64813c026a0a8924b193afa2badba244696f0ee/im/bus.jpg' -OutFile datasets/bus.jpg
 .\run.cmd infer --source datasets/bus.jpg --model roadguard-yolo26s-traffic6.pt --imgsz 960 --device cpu
 ```
 

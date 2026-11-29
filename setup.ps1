@@ -1,8 +1,11 @@
-param([switch]$CpuOnly)
+param(
+    [switch]$CpuOnly,
+    [string]$PythonExecutable = 'python'
+)
 
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
-python -m venv .venv
+& $PythonExecutable -m venv .venv
 if ($LASTEXITCODE -ne 0) { throw 'Install Python 3.12 (64-bit) first.' }
 $torchIndex = 'https://download.pytorch.org/whl/cu128'
 if ($CpuOnly) { $torchIndex = 'https://download.pytorch.org/whl/cpu' }
