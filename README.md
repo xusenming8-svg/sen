@@ -4,7 +4,7 @@ Road Guard 是道路预警项目的视觉原型。它用 YOLO 检测视频或图
 
 ## 下载并使用微调模型
 
-接受协作者邀请后，在 GitHub 仓库点 **Code → Download ZIP** 并解压，也可以用 `git clone`。`models/` 已附带微调权重，安装依赖后即可做识别。先用 [通用 YOLO26s 权重](models/roadguard-yolo26s-traffic6.pt) 试跑。全局快门黑白相机项目还有 [单通道 YOLO26n 实验权重](models/roadguard-yolo26n-traffic6-gray.pt)。两份都识别行人、自行车、汽车、摩托车、公交车和卡车。[模型说明与评测范围](models/README.md)
+在 GitHub 仓库点 **Code → Download ZIP** 并解压，也可以用 `git clone`。`models/` 已附带微调权重，安装依赖后即可做识别。先用 [通用 YOLO26s 权重](models/roadguard-yolo26s-traffic6.pt) 试跑。全局快门黑白相机项目还有 [单通道 YOLO26n 实验权重](models/roadguard-yolo26n-traffic6-gray.pt)。两份都识别行人、自行车、汽车、摩托车、公交车和卡车。[模型说明与评测范围](models/README.md)
 
 ### Windows 快速开始
 
@@ -52,3 +52,7 @@ Invoke-WebRequest 'https://raw.githubusercontent.com/ultralytics/assets/main/im/
 想参与开发，可以先用 Issue 写下问题和复现步骤，再从 `main` 创建分支，通过 Pull Request 提交改动。提交时附上运行命令与验证结果，并使用模拟数据或有权分享的样本。
 
 仓库随附源码、配置模板和两份推理权重。运行环境、图片、视频、训练恢复点与本地工程记录保存在各自的电脑上。第三方模型、代码和数据按原始来源的许可使用。 [Ultralytics 许可](https://www.ultralytics.com/license) · [COCO 使用条款](https://cocodataset.org/#termsofuse) · [SegFormer 模型页](https://huggingface.co/nvidia/segformer-b0-finetuned-cityscapes-1024-1024)
+
+## 开源许可
+
+Road Guard 的源码和随仓库发布的微调 YOLO 权重采用 [GNU AGPL-3.0](LICENSE)。模型的训练来源、变更和上游许可见 [模型说明](models/README.md)。
