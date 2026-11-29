@@ -27,6 +27,8 @@ __pycache__/
 !/models/ULTRALYTICS-LICENSE.txt
 *.pth
 *.onnx
+!/models/roadguard-yolo26s-traffic6.onnx
+!/models/roadguard-yolo26n-traffic6-gray.onnx
 *.safetensors
 *.zip
 *.log

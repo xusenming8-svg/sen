@@ -6,6 +6,8 @@ Road Guard 是道路预警项目的视觉原型。它用 YOLO 检测视频或图
 
 在 GitHub 仓库点 **Code → Download ZIP** 并解压，也可以用 `git clone`。`models/` 已附带微调权重，安装依赖后即可做识别。先用 [通用 YOLO26s 权重](models/roadguard-yolo26s-traffic6.pt) 试跑。全局快门黑白相机项目还有 [单通道 YOLO26n 实验权重](models/roadguard-yolo26n-traffic6-gray.pt)。两份都识别行人、自行车、汽车、摩托车、公交车和卡车。[模型说明与评测范围](models/README.md)
 
+支持 ONNX Runtime 的电脑或开发板可选用两份 ONNX 权重和轻量推理脚本。ESP32 等微控制器需要芯片对应的量化模型与固件。查看 [模型下载与板端兼容说明](models/README.md#onnx-与开发板)。
+
 ### Windows 快速开始
 
 在 64 位 Windows 上解压整个 ZIP，双击 `start-roadguard.cmd`。首次联网运行会在项目目录安装 Python 和 CPU 依赖，再打开公交车识别示例。将自己的图片或视频拖到 `start-roadguard.cmd` 上，可识别该文件。结果保存在 `runs/predict/`。

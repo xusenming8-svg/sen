@@ -10,13 +10,24 @@ $env:PYTHONUTF8 = '1'
 $env:YOLO_CONFIG_DIR = Join-Path $PSScriptRoot '.yolo'
 $env:YOLO_AUTOINSTALL = 'false'
 
+function Test-AssetChecksum([string]$Path, [string]$Sha256) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $false }
+    $stream = [IO.File]::OpenRead($Path)
+    $hasher = [Security.Cryptography.SHA256]::Create()
+    try {
+        ([BitConverter]::ToString($hasher.ComputeHash($stream))).Replace('-', '') -eq $Sha256
+    } finally {
+        $hasher.Dispose()
+        $stream.Dispose()
+    }
+}
+
 function Get-VerifiedAsset([string]$Url, [string]$Path, [string]$Sha256) {
-    if ((Test-Path -LiteralPath $Path -PathType Leaf) -and
-        (Get-FileHash -LiteralPath $Path).Hash -eq $Sha256) { return }
+    if (Test-AssetChecksum $Path $Sha256) { return }
 
     $partial = "$Path.download"
     Invoke-WebRequest -Uri $Url -UseBasicParsing -OutFile $partial -TimeoutSec 120
-    if ((Get-FileHash -LiteralPath $partial).Hash -ne $Sha256) {
+    if (-not (Test-AssetChecksum $partial $Sha256)) {
         throw "Download checksum mismatch: $Url"
     }
     Move-Item -LiteralPath $partial -Destination $Path -Force
@@ -44,7 +55,7 @@ try {
     $ready = $false
     if (Test-Path -LiteralPath $venvPython -PathType Leaf) {
         try {
-            & $venvPython -c 'import cv2, sys, torch, torchvision, ultralytics; sys.exit(ultralytics.__version__ != "8.4.210")' *> $null
+            & $venvPython -c 'import cv2, torch, torchvision, ultralytics' *> $null
             $ready = $LASTEXITCODE -eq 0
         } catch {
             $ready = $false
