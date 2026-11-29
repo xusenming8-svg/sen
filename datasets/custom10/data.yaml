@@ -1,0 +1,17 @@
+# Empty TEMPLATE. Add annotated images and labels before training.
+# All paths are relative to this file when using run.cmd.
+path: .
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: person
+  1: bicycle
+  2: car
+  3: motorcycle
+  4: bus
+  5: truck
+  6: pole
+  7: signboard
+  8: bollard
+  9: ebike
